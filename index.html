@@ -1,0 +1,67 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解約拒否拒否ゲーム</title>
+<meta name="description" content="何回も「本当ですね？」と聞かれる解約ゲーム。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans",sans-serif;background:#f2f4f7;color:#111}
+main{max-width:560px;margin:0 auto;padding:24px 16px 60px}
+.card{background:#fff;border-radius:16px;padding:28px 24px;box-shadow:0 4px 20px rgba(0,0,0,.08);text-align:center}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#666;font-size:14px;line-height:1.7}
+#q{font-size:24px;font-weight:900;line-height:1.6;margin:28px 0;min-height:76px}
+button{border:0;border-radius:999px;padding:16px 34px;font-weight:900;font-size:18px;cursor:pointer;margin:6px}
+.yes{background:#2563eb;color:#fff}.no{background:#e11d48;color:#fff}
+#count{color:#666;font-size:13px;margin-top:18px}
+.small{font-size:11px;color:#999;line-height:1.7;margin-top:16px}
+</style></head><body><main>
+<div class="card">
+<h1>解約拒否拒否ゲーム</h1>
+<div class="sub">解約したいだけなのに、何回も聞かれる。</div>
+<div id="q">解約しますか？</div>
+<div id="area">
+<button class="yes" id="yesBtn">はい</button>
+<button class="no" id="noBtn">いいえ</button>
+</div>
+<div id="count">確認された回数：0回</div>
+<div class="small">※これはゲームです。実際に請求されることはありません。<br>S.T.GAMES</div>
+</div>
+</main>
+<script>
+let n=0;
+const qs=[
+'解約しますか？',
+'本当ですね？',
+'本当の本当にですね？',
+'本当の本当の本当にですね？',
+'本当に本当に本当にですね？',
+'絶対にですね？',
+'絶対の絶対にですね？',
+'後悔しませんね？',
+'後悔の後悔しませんね？',
+'もう戻れませんよ？',
+'本当にもう戻れませんよ？',
+'最後の確認です。本当ですね？',
+'最後の最後の確認です。本当ですね？',
+'これが本当の最後です。本当ですね？',
+'嘘じゃないですね？',
+'本当の本当の本当の本当にですね？'
+];
+const q=document.getElementById('q'),area=document.getElementById('area'),count=document.getElementById('count');
+function render(){
+ count.textContent='確認された回数：'+n+'回';
+ if(n>=qs.length){
+  q.innerHTML='🎉 解約できました！<br><span style="font-size:18px">称号：解約の神</span>';
+  area.innerHTML='<button class="yes" onclick="share()">Xに結果をポストする</button><button class="no" onclick="location.reload()">もう一回</button>';
+  return;
+ }
+ q.textContent=qs[n];
+}
+document.getElementById('yesBtn').onclick=()=>{n++;render();};
+document.getElementById('noBtn').onclick=()=>{
+ q.innerHTML='ありがとうございます！<br><span style="font-size:18px">継続が確定しました。</span>';
+ area.innerHTML='<button class="yes" onclick="location.reload()">もう一回</button>';
+};
+function share(){
+ const t='解約拒否拒否ゲーム\n'+qs.length+'回「本当ですね？」と聞かれて、やっと解約できました。\n称号：解約の神\n#STGAMES #自作ゲーム';
+ window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank');
+}
+render();
+</script></body></html>
