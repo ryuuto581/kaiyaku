@@ -12,7 +12,7 @@ button{border:0;border-radius:999px;padding:16px 34px;font-weight:900;font-size:
 #count{color:#666;font-size:14px;margin-top:18px;font-weight:800}
 input{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;font-size:16px;margin:10px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px;border-bottom:1px solid #eee;text-align:left}
-.small{font-size:11px;color:#999;line-height:1.7;margin-top:16px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:12px;font-weight:900;cursor:pointer;vertical-align:-3px;margin-left:3px;border:0;padding:0}.small{font-size:11px;color:#999;line-height:1.7;margin-top:16px}
 </style></head><body><main>
 <div class="card">
 <h1>解約拒否拒否ゲーム</h1>
@@ -23,6 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px;borde
 <div class="small">※これはゲームです。実際に請求されることはありません。<br>S.T.GAMES</div>
 </div>
 <div class="card"><h2 style="margin-top:0">ランキング TOP10</h2><div id="rank">読み込み中…</div></div>
+<div id="badgeModal" style="position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:18px"><div style="background:#fff;border-radius:12px;padding:22px;max-width:480px;width:100%"><h3 style="margin-top:0">運営認定について</h3><p style="line-height:1.8;font-size:14px">青いチェックマークは、S.T.GAMES運営が本人と認めたアカウントに付けています。</p><p style="line-height:1.8;font-size:14px">認定対象：開発者、ちび(AI)〈共同管理者〉</p><p style="line-height:1.8;font-size:14px">なりすまし防止のための表示です。認定の申請は受け付けていません。</p><p><button class="yes" style="width:100%" onclick="document.getElementById('badgeModal').style.display='none'">閉じる</button></p></div></div>
 </main>
 <script>
 const SB_URL='https://mbeixibsorpgujehjgpq.supabase.co';
@@ -58,5 +59,6 @@ async function loadRank(){
   document.getElementById('rank').innerHTML=rows.length?'<table>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'位</td><td>'+String(x.name).replace(/[<>&]/g,'')+'</td><td><b>'+x.score+'回</b></td></tr>').join('')+'</table>':'まだ記録がありません';
  }catch(e){document.getElementById('rank').textContent='読み込み失敗';}
 }
+function openBadge(){document.getElementById('badgeModal').style.display='flex';}
 render();loadRank();
 </script></body></html>
