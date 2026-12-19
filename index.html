@@ -56,7 +56,7 @@ async function loadRank(){
  try{
   const r=await fetch(SB_URL+'/rest/v1/kaiyaku_ranking?select=name,score&order=score.desc&limit=10',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
   const rows=await r.json();
-  document.getElementById('rank').innerHTML=rows.length?'<table>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'位</td><td>'+String(x.name).replace(/[<>&]/g,'')+'</td><td><b>'+x.score+'回</b></td></tr>').join('')+'</table>':'まだ記録がありません';
+  document.getElementById('rank').innerHTML=rows.length?'<table>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'位</td><td>'+String(x.name).replace(/[<>&]/g,'')+((x.name==='開発者'||x.name==='ちび(AI)'||x.name==='museAI公式')?' <button class="badge" onclick="openBadge()">✓</button>':'')+'</td><td><b>'+x.score+'回</b></td></tr>').join('')+'</table>':'まだ記録がありません';
  }catch(e){document.getElementById('rank').textContent='読み込み失敗';}
 }
 function openBadge(){document.getElementById('badgeModal').style.display='flex';}
